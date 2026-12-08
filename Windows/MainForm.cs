@@ -98,6 +98,7 @@ internal sealed class MainForm : Form
         root.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 190));
         root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         var left = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Padding = new Padding(12, 18, 12, 12) };
+        left.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
         left.RowStyles.Add(new RowStyle(SizeType.Absolute, 65)); left.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
         left.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); left.RowStyles.Add(new RowStyle(SizeType.Absolute, 50));
         var logo = Ui.Row(); logo.Controls.Add(new PictureBox { Image = Icon!.ToBitmap(), Width = 36, Height = 36, SizeMode = PictureBoxSizeMode.Zoom });
