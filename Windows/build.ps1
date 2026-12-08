@@ -19,7 +19,11 @@ if ($Runtime -eq "win-x64" -and [System.Runtime.InteropServices.RuntimeInformati
     $marker = Join-Path $publish "model-checks-passed.txt"
     Remove-Item $marker -ErrorAction SilentlyContinue
     $checks = Start-Process -FilePath (Join-Path $publish "Click.exe") -ArgumentList "--self-test" -PassThru -Wait
-    if ($checks.ExitCode -ne 0 -or -not (Test-Path $marker)) { throw "Model checks failed." }
+    if ($checks.ExitCode -ne 0 -or -not (Test-Path $marker)) {
+        $failure = Join-Path $publish "model-checks-failed.txt"
+        if (Test-Path $failure) { Get-Content $failure | Write-Output }
+        throw "Model checks failed (exit $($checks.ExitCode), marker $(Test-Path $marker))."
+    }
 }
 if (-not $SkipInstaller) {
     $compiler = Get-Command ISCC.exe -ErrorAction SilentlyContinue

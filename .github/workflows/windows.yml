@@ -39,6 +39,15 @@ jobs:
           foreach ($screen in @("workspace", "creator", "settings", "onboarding", "about", "step")) {
             if (-not (Test-Path "$screenshots/$screen.png")) { throw "Missing UI screenshot: $screen" }
           }
+      - name: Upload diagnostic files
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Windows-diagnostics
+          path: |
+            Windows/artifacts/win-x64/publish/model-checks-*.txt
+            Windows/artifacts/screenshots/*error*.txt
+          if-no-files-found: ignore
       - name: Upload Windows build and UI screenshots
         uses: actions/upload-artifact@v4
         with:
