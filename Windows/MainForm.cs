@@ -104,6 +104,7 @@ internal sealed class MainForm : Form
         logo.Controls.Add(new Label { Text = "Click", AutoSize = true, Font = new Font("Segoe UI", 20, FontStyle.Bold), Margin = new Padding(7, 0, 0, 0) }); left.Controls.Add(logo);
         var labelRow = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2 };
         labelRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); labelRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 35));
+        create.AutoSize = false; create.Dock = DockStyle.Fill; create.Padding = Padding.Empty; create.Margin = new Padding(1,0,1,6);
         labelRow.Controls.Add(Ui.Text("Сценарии")); labelRow.Controls.Add(create); left.Controls.Add(labelRow);
         left.Controls.Add(scenarios);
         var footer = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.LeftToRight, WrapContents = false };
@@ -309,7 +310,7 @@ internal sealed class MainForm : Form
         if (e.Index < 0 || e.Index >= document.Library.Scenarios.Count) return;
         var scenario = document.Library.Scenarios[e.Index];
         bool selected = (e.State & DrawItemState.Selected) != 0;
-        e.Graphics.Clear(sidebar.BackColor); e.Graphics.SmoothingMode=SmoothingMode.AntiAlias;
+        using(var surface = new SolidBrush(sidebar.BackColor)) e.Graphics.FillRectangle(surface, e.Bounds); e.Graphics.SmoothingMode=SmoothingMode.AntiAlias;
         if(selected) { using var shape=Shapes.Rounded(new RectangleF(e.Bounds.X+1,e.Bounds.Y+2,e.Bounds.Width-3,e.Bounds.Height-4),7); using var fill=new SolidBrush(Color.FromArgb(216,238,232)); e.Graphics.FillPath(fill,shape); }
         var foreground=selected?Ui.Accent:scenarios.ForeColor;
         StudioSymbols.Draw(e.Graphics,scenario.DisplayIcon,new RectangleF(e.Bounds.Left+9,e.Bounds.Top+11,16,16),foreground);
