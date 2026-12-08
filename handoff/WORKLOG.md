@@ -32,3 +32,5 @@ Windows-задача временно фокусировалась на сохр
 ## Завершение интеграции 1.3
 
 Все агенты завершили работу. Mac portable adapter интегрирован, четыре набора проверок прошли, universal Mac 1.3 build 4 собран. Windows x64 self-contained EXE успешно cross-compiled без предупреждений. Сохранены runtime licenses. Начата публикация исходников и документов под подтверждённым владельцем GitHub DonDigidon23; установщик Windows будет получен workflow. Физический ввод и полное соответствие Windows ещё не проверены.
+
+Публичный репозиторий создан: https://github.com/DonDigidon23/Click. Mac 1.3 опубликован, старые 1.0/1.1/1.2 PKG сохранены в macos-installer-archive. Windows CI выявил ошибку фикстуры schema 1: anonymous object сериализовался в {} из-за IgnoreReadOnlyProperties. Исправлена фикстура и добавлены обязательные поля envelope, чтобы пустой объект не принимался как новая библиотека. Повторный CI должен подтвердить исправление.

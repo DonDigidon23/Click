@@ -121,10 +121,15 @@ internal sealed class AppPreferences
 }
 internal sealed class LibraryTransfer
 {
+    [JsonRequired]
     public string Format { get; set; } = "click-library";
+    [JsonRequired]
     public int SchemaVersion { get; set; } = 2;
+    [JsonRequired]
     public string SourcePlatform { get; set; } = "windows";
+    [JsonRequired]
     public Library Library { get; set; } = new();
+    [JsonRequired]
     public AppPreferences Preferences { get; set; } = new();
 
     public void Validate()

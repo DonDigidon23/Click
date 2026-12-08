@@ -13,7 +13,7 @@ internal static class ModelChecks
         doc.Validate();
         var copy = JsonData.Decode(JsonSerializer.SerializeToUtf8Bytes(doc, JsonData.Options));
         Require(copy.SchemaVersion == 2 && copy.Library.Scenarios.Count == 2, "Transfer round-trip failed.");
-        var legacy = JsonSerializer.SerializeToUtf8Bytes(new { format = "click-library", schemaVersion = 1, sourcePlatform = "windows", library = doc.Library, preferences = doc.Preferences }, JsonData.Options);
+        var legacy = JsonSerializer.SerializeToUtf8Bytes(new LibraryTransfer { SchemaVersion = 1, Library = doc.Library, Preferences = doc.Preferences }, JsonData.Options);
         Require(JsonData.Decode(legacy).Library.Scenarios.Count == 2, "Schema 1 compatibility failed.");
         var key = new PortableKey("KeyA", ["control", "shift"]);
         Require(InputKeys.Valid(key) && InputKeys.TryVirtual("F8", out var function) && function == Keys.F8, "Portable keys failed.");
@@ -30,8 +30,9 @@ internal static class ModelChecks
         copy = JsonData.Decode(JsonSerializer.SerializeToUtf8Bytes(doc, JsonData.Options));
         copy.Preferences.StopFunctionKey = copy.Preferences.PlayFunctionKey;
         ExpectFailure(copy.Validate);
-        var invalid = JsonSerializer.SerializeToUtf8Bytes(new { format = "click-library", schemaVersion = 999, sourcePlatform = "windows", library = doc.Library, preferences = doc.Preferences }, JsonData.Options);
+        var invalid = JsonSerializer.SerializeToUtf8Bytes(new LibraryTransfer { SchemaVersion = 999, Library = doc.Library, Preferences = doc.Preferences }, JsonData.Options);
         ExpectFailure(() => JsonData.Decode(invalid));
+        ExpectFailure(() => JsonData.Decode(System.Text.Encoding.UTF8.GetBytes("{}")));
         ExpectFailure(() => JsonData.Decode(new byte[JsonData.MaximumBytes + 1]));
         string folder = Path.Combine(Path.GetTempPath(), "click-model-check-" + Guid.NewGuid().ToString("N"));
         try
