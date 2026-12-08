@@ -4,7 +4,7 @@
 
 - Исходники Mac и Windows находятся в Sources/ и Windows/. Общая версия 1.3.0; Mac build 4.
 - Mac: universal arm64/x86_64 приложение и PKG собраны в dist/. ModelChecks, PlaybackChecks, ReliabilityChecks и PortableChecks прошли. Новые экраны проверены в изолированном QA-профиле: онбординг, создание по шаблону, название/иконка, настройки и автор.
-- Windows: semantic compile и self-contained x64 publish прошли без предупреждений. EXE собран на Mac, поэтому это ещё не проверка физического ввода на Windows.
+- Windows: self-contained x64 EXE и Inno Setup установщик собраны на GitHub Windows runner. Model self-test прошёл, все шесть экранов отрисованы. Физический ввод, DPI и обновление ещё требуют ручной проверки на Windows.
 - Переносимый ввод подключён к Mac Studio.saveStep/exportLibrary, schema 2; импорт schema 1/2. Непереносимые native-события сохраняются с предупреждениями.
 - Шаблоны, настройки, онбординг, About, экспорт/импорт и исправления остановки интегрированы. Google/OAuth не используется.
 - Установленная пользователем копия последней проверкой найдена в /Applications/MyApps/Click.app, версия 1.2.0 build 3. dist содержит новую 1.3.0. Не переустанавливать автоматически и не читать/публиковать пользовательскую библиотеку.
@@ -16,7 +16,7 @@
 
 Исходники, документация, этот handoff, план и журнал должны входить в Git. .build, dist, Windows/bin, obj, artifacts и секреты исключены. Бинарные файлы распространяются через GitHub Releases. Старые PKG сохраняются отдельным архивом: исходные ревизии для них не восстановлены, поэтому текущий код нельзя выдавать за их исходники.
 
-Windows workflow строит EXE и Inno Setup установщик, запускает model self-test и сохраняет шесть снимков интерфейса в изолированном профиле. До успешного выполнения workflow установщик не считается готовым. Итог CI и публикации записывать в WORKLOG.md.
+Windows workflow строит EXE и Inno Setup установщик, запускает model self-test и сохраняет шесть снимков интерфейса в изолированном профиле. Workflow успешно выполнил сборку, model self-test и снимки шести экранов. Репозиторий публичный: https://github.com/DonDigidon23/Click. Файлы релиза: https://github.com/DonDigidon23/Click/releases/tag/v1.3.0. Итог публикации записан в WORKLOG.md.
 
 ## Продолжить на Windows
 

@@ -36,3 +36,7 @@ Windows-задача временно фокусировалась на сохр
 Публичный репозиторий создан: https://github.com/DonDigidon23/Click. Mac 1.3 опубликован, старые 1.0/1.1/1.2 PKG сохранены в macos-installer-archive. Windows CI выявил ошибку фикстуры schema 1: anonymous object сериализовался в {} из-за IgnoreReadOnlyProperties. Исправлена фикстура и добавлены обязательные поля envelope, чтобы пустой объект не принимался как новая библиотека. Повторный CI должен подтвердить исправление.
 
 Windows self-test прошёл, EXE и Inno Setup установщик собраны на GitHub Windows runner. UI smoke выявил реальную ошибку создания сценария: ListBox binding ещё не наполнялся при SelectedIndex=0 в конструкторе. Каталог заполняется напрямую через Items.AddRange; повторный прогон проверяет все шесть экранов.
+
+## Публикация 1.3.0
+
+Финальный Windows run https://github.com/DonDigidon23/Click/actions/runs/48118185163 успешно завершил compile/publish, model self-test, Inno Setup и отрисовку шести экранов. Windows EXE и Setup получены из этого прогона; README дополнен двумя снимками. Mac PKG payload побайтово совпал с dist/Click.app, universal binary и ad-hoc подпись проверены. Mac PKG/ZIP скачиваются без авторизации (HTTP 200). Релиз содержит приложения/установщики двух платформ, notices и SHA256SUMS; старые PKG сохранены отдельно. Документы включены в публичный Git. Физический Windows input/DPI/parity/upgrade acceptance остаётся для проверки на Windows-машине.

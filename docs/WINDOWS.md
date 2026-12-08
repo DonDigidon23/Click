@@ -31,7 +31,7 @@ Outputs:
 
 The installer uses a stable AppId and installs into `%LOCALAPPDATA%\Programs\Click`, so future releases update the same installation. Settings live separately in `%LOCALAPPDATA%\Click`. Uninstall does not remove that library. The current artifacts are unsigned; code signing remains a release task.
 
-The GitHub workflow `.github/workflows/windows.yml` builds the EXE and installer, runs model checks and captures product screens in an isolated profile. It uploads build artifacts and screenshots; it does not publish a release. The workflow has not been run from this Mac.
+The GitHub workflow `.github/workflows/windows.yml` builds the EXE and installer, runs model checks and captures product screens in an isolated profile. It uploads build artifacts and screenshots; it does not publish a release. The GitHub Windows runner successfully built the EXE and installer, passed the model self-tests and rendered all six product screens. Physical input, DPI and upgrade testing remain pending.
 
 Cross-compile on macOS, with network access for official Microsoft targeting/runtime packages:
 
@@ -51,11 +51,11 @@ Exports contain recorded typed keys and text. Treat them as private files and re
 
 ## Verification on the development Mac
 
-The x64 Release project was restored and semantically compiled, then published as a Windows PE single-file EXE. The final publish output is recorded in `Windows/artifacts/build-win-x64.log`. Windows model self-checks cover schema compatibility, typed event validation, template independence, transfer round trips, duplicate identifiers and hotkeys, size limits and atomic backup writes. Their source compiles here, but they require Windows Forms and have not run on this Mac.
+The x64 Release project was restored and semantically compiled, then published as a Windows PE single-file EXE. The final publish output is recorded in `Windows/artifacts/build-win-x64.log`. Windows model self-checks cover schema compatibility, typed event validation, template independence, transfer round trips, duplicate identifiers and hotkeys, size limits and atomic backup writes. These checks subsequently passed on the GitHub Windows runner. The same runner rendered workspace, creator, settings, onboarding, About and step editor screens.
 
 Outstanding Windows acceptance checks:
 
-1. Run the workflow or build script on Windows; retain self-test result, installer and screenshots.
+1. Download the release or run the build script on Windows; automated model and screen-rendering checks passed in GitHub CI.
 2. Compare layout and flows with Mac at normal and increased display scaling.
 3. Exercise physical recording, global stop, held-key cleanup, work-area boundaries, random bounds and repeat playback in a disposable target window.
 4. Exchange recordings in both directions with Mac, including keyboard modifiers and horizontal/vertical scrolling.

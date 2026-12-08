@@ -11,13 +11,21 @@ Build a sequence, record your actions, repeat it, and keep it inside a selected 
 | Platform | Installer | Application |
 | --- | --- | --- |
 | macOS 13+ · Apple Silicon and Intel | [PKG installer](https://github.com/DonDigidon23/Click/releases/download/v1.3.0/Click-1.3.0-macOS.pkg) | [Click.app ZIP](https://github.com/DonDigidon23/Click/releases/download/v1.3.0/Click-1.3.0-macOS.zip) |
-| Windows x64 | CI verification in progress | Downloads will be added after verification |
+| Windows x64 | [Setup EXE](https://github.com/DonDigidon23/Click/releases/download/v1.3.0/Click-1.3.0-win-x64-Setup.exe) | [Standalone EXE](https://github.com/DonDigidon23/Click/releases/download/v1.3.0/Click-1.3.0-Windows-x64.exe) |
 
 Checksums are included with the release. Earlier macOS installers are preserved in the installer archive release.
 
-**Validation status:** macOS builds and automated model/playback tests passed. Windows cross-compilation and standalone publishing passed. Windows CI builds the installer and renders the interface. Real mouse/keyboard input, DPI behavior and visual parity still need acceptance testing on a Windows computer.
+**Validation status:** macOS builds and automated model/playback tests passed. Windows cross-compilation and standalone publishing passed. Windows CI built the installer, passed model self-tests and rendered all six product screens. Real mouse/keyboard input, DPI behavior and visual parity still need acceptance testing on a Windows computer.
 
 The macOS build currently uses an ad-hoc signature. After an update, macOS may require refreshing Click's Accessibility or Input Monitoring permission and restarting the app.
+
+## Preview
+
+Windows interface captured by the automated Windows runner:
+
+![Windows workspace](docs/images/windows-workspace.png)
+
+![Create a scenario from a template](docs/images/windows-templates.png)
 
 ## Features
 
