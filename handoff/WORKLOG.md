@@ -40,3 +40,5 @@ Windows self-test прошёл, EXE и Inno Setup установщик собр�
 ## Публикация 1.3.0
 
 Финальный Windows run https://github.com/DonDigidon23/Click/actions/runs/48118185163 успешно завершил compile/publish, model self-test, Inno Setup и отрисовку шести экранов. Windows EXE и Setup получены из этого прогона; README дополнен двумя снимками. Mac PKG payload побайтово совпал с dist/Click.app, universal binary и ad-hoc подпись проверены. Mac PKG/ZIP скачиваются без авторизации (HTTP 200). Релиз содержит приложения/установщики двух платформ, notices и SHA256SUMS; старые PKG сохранены отдельно. Документы включены в публичный Git. Физический Windows input/DPI/parity/upgrade acceptance остаётся для проверки на Windows-машине.
+
+Финальная проверка публикации: все шесть release assets опубликованы, SHA-256 каждого совпал с GitHub digest. Прямые Windows EXE и Setup ссылки возвращают HTTP 200 без авторизации. Git clean; коммиты принадлежат DonDigidon23 с GitHub noreply адресом.
