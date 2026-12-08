@@ -1,8 +1,8 @@
-# Click 1.3 — актуальная передача работы
+# Click 1.3.1 — актуальная передача работы
 
 ## Подтверждено
 
-- Исходники Mac и Windows находятся в Sources/ и Windows/. Общая версия 1.3.0; Mac build 4.
+- Исходники Mac и Windows находятся в Sources/ и Windows/. Общая версия 1.3.1; Mac build 5.
 - Mac: universal arm64/x86_64 приложение и PKG собраны в dist/. ModelChecks, PlaybackChecks, ReliabilityChecks и PortableChecks прошли. Новые экраны проверены в изолированном QA-профиле: онбординг, создание по шаблону, название/иконка, настройки и автор.
 - Windows: self-contained x64 EXE и Inno Setup установщик собраны на GitHub Windows runner. Model self-test прошёл, все шесть экранов отрисованы. Физический ввод, DPI и обновление ещё требуют ручной проверки на Windows.
 - Переносимый ввод подключён к Mac Studio.saveStep/exportLibrary, schema 2; импорт schema 1/2. Непереносимые native-события сохраняются с предупреждениями.
@@ -16,7 +16,7 @@
 
 Исходники, документация, этот handoff, план и журнал должны входить в Git. .build, dist, Windows/bin, obj, artifacts и секреты исключены. Бинарные файлы распространяются через GitHub Releases. Старые PKG сохраняются отдельным архивом: исходные ревизии для них не восстановлены, поэтому текущий код нельзя выдавать за их исходники.
 
-Windows workflow строит EXE и Inno Setup установщик, запускает model self-test и сохраняет шесть снимков интерфейса в изолированном профиле. Workflow успешно выполнил сборку, model self-test и снимки шести экранов. Репозиторий публичный: https://github.com/DonDigidon23/Click. Файлы релиза: https://github.com/DonDigidon23/Click/releases/tag/v1.3.0. Итог публикации записан в WORKLOG.md.
+Windows workflow строит EXE и Inno Setup установщик, запускает model self-test и сохраняет шесть снимков интерфейса в изолированном профиле. Workflow успешно выполнил сборку, model self-test и снимки шести экранов. Репозиторий публичный: https://github.com/DonDigidon23/Click. Файлы релиза: https://github.com/DonDigidon23/Click/releases/tag/v1.3.1. Итог публикации записан в WORKLOG.md.
 
 ## Продолжить на Windows
 
@@ -30,3 +30,7 @@ Windows workflow строит EXE и Inno Setup установщик, запус
 ## Файлы
 
 README.md — загрузки и сборка; CHANGELOG.md — изменения; docs/ROADMAP.md — план; docs/WINDOWS.md — Windows; docs/RELEASE-AUDIT.md — аудит; handoff/WORKLOG.md — журнал. Предыдущий снимок HANDOFF-PRE-1.3.md оставлен для истории; он содержит устаревшие статусы.
+
+## Визуальная правка 1.3.1
+
+После замечания пользователя переработаны Windows-карточки, кнопки, отступы, шрифтовая иерархия, векторные символы и боковая панель. Снимки CI показывают фактическую отрисовку, но не заменяют сравнение с Mac на пользовательском Windows DPI. Семейства системных шрифтов пока платформенные (Segoe UI/SF); требование полного визуального соответствия остаётся предметом приёмки. Не утверждать, что версии уже являются идеальными копиями.

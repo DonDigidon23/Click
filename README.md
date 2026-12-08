@@ -10,8 +10,8 @@ Build a sequence, record your actions, repeat it, and keep it inside a selected 
 
 | Platform | Installer | Application |
 | --- | --- | --- |
-| macOS 13+ · Apple Silicon and Intel | [PKG installer](https://github.com/DonDigidon23/Click/releases/download/v1.3.0/Click-1.3.0-macOS.pkg) | [Click.app ZIP](https://github.com/DonDigidon23/Click/releases/download/v1.3.0/Click-1.3.0-macOS.zip) |
-| Windows x64 | [Setup EXE](https://github.com/DonDigidon23/Click/releases/download/v1.3.0/Click-1.3.0-win-x64-Setup.exe) | [Standalone EXE](https://github.com/DonDigidon23/Click/releases/download/v1.3.0/Click-1.3.0-Windows-x64.exe) |
+| macOS 13+ · Apple Silicon and Intel | [PKG installer](https://github.com/DonDigidon23/Click/releases/download/v1.3.1/Click-1.3.1-macOS.pkg) | [Click.app ZIP](https://github.com/DonDigidon23/Click/releases/download/v1.3.1/Click-1.3.1-macOS.zip) |
+| Windows x64 | [Setup EXE](https://github.com/DonDigidon23/Click/releases/download/v1.3.1/Click-1.3.1-win-x64-Setup.exe) | [Standalone EXE](https://github.com/DonDigidon23/Click/releases/download/v1.3.1/Click-1.3.1-Windows-x64.exe) |
 
 Checksums are included with the release. Earlier macOS installers are preserved in the installer archive release.
 

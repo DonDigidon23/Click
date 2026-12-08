@@ -1,6 +1,6 @@
-# Windows client — Click 1.3.0
+# Windows client — Click 1.3.1
 
-The Windows client now has an entry point, main window, scenario editor and self-contained x64 executable. It targets the same 1.3.0 release and portable file format as macOS. This is a Windows build, not a Windows runtime acceptance result: native launch, recording/playback, exact visual parity, display scaling and installer upgrades still require verification on Windows.
+The Windows client now has an entry point, main window, scenario editor and self-contained x64 executable. It targets the same 1.3.1 release and portable file format as macOS. This is a Windows build, not a Windows runtime acceptance result: native launch, recording/playback, exact visual parity, display scaling and installer upgrades still require verification on Windows.
 
 ## Implemented
 
@@ -27,7 +27,7 @@ This publishes a self-contained executable, waits for model self-checks and comp
 Outputs:
 
 - `Windows/artifacts/win-x64/publish/Click.exe`
-- `Windows/artifacts/installer/Click-1.3.0-win-x64-Setup.exe` (generated on Windows only)
+- `Windows/artifacts/installer/Click-1.3.1-win-x64-Setup.exe` (generated on Windows only)
 
 The installer uses a stable AppId and installs into `%LOCALAPPDATA%\Programs\Click`, so future releases update the same installation. Settings live separately in `%LOCALAPPDATA%\Click`. Uninstall does not remove that library. The current artifacts are unsigned; code signing remains a release task.
 
