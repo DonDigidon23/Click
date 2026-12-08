@@ -76,7 +76,8 @@ internal sealed class ScenarioDialog : Dialog
             var left = Ui.Column(); left.Padding = new Padding(14); left.BackColor = Ui.Sidebar;
             left.Controls.Add(Ui.Text("Шаблоны", true));
             templates.Size = new Size(182, 280); templates.Dock = DockStyle.None;
-            templates.DataSource = ScenarioTemplate.Catalog; templates.DisplayMember = "Title";
+            templates.DisplayMember = "Title";
+            templates.Items.AddRange(ScenarioTemplate.Catalog.Cast<object>().ToArray());
             left.Controls.Add(templates); layout.Controls.Add(left);
         }
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
