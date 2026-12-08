@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1
+
+- Refined Windows typography, spacing, rounded buttons and vector action icons to follow the macOS layout more closely.
+- Fixed clipped step content and inconsistent card surfaces.
+- Kept a common macOS/Windows release number. Visual parity still requires side-by-side acceptance.
+
 ## 1.3.0
 
 - Added the Windows client, standalone executable and Windows installer workflow.

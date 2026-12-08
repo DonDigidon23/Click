@@ -8,7 +8,7 @@ internal static class Ui
     public static readonly Color Sidebar = Color.FromArgb(238, 242, 240);
     public static Button Button(string text, EventHandler? action = null, bool primary = false)
     {
-        var button = new Button { Text = text, AutoSize = true, Padding = new Padding(9, 4, 9, 4), FlatStyle = FlatStyle.Flat,
+        var button = new StudioButton { Text = text, AutoSize = true, Padding = new Padding(9, 4, 9, 4), FlatStyle = FlatStyle.Flat,
             BackColor = primary ? Accent : Color.White, ForeColor = primary ? Color.White : Color.FromArgb(36, 44, 42), Cursor = Cursors.Hand };
         button.FlatAppearance.BorderColor = primary ? Accent : Color.FromArgb(215, 222, 219);
         if (action is not null) button.Click += action;
@@ -31,6 +31,7 @@ internal class Dialog : Form
 {
     public Dialog(string title, int width, int height)
     {
+        AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi;
         Text = title; ClientSize = new Size(width, height); StartPosition = FormStartPosition.CenterParent;
         FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false; MinimizeBox = false; ShowInTaskbar = false;
         Font = new Font("Segoe UI", 10); BackColor = Color.FromArgb(248, 249, 248);

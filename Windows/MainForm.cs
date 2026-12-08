@@ -12,7 +12,8 @@ internal sealed class MainForm : Form
     private readonly Panel sidebar = new() { Dock = DockStyle.Fill };
     private readonly ListBox scenarios = new() { Dock = DockStyle.Fill, BorderStyle = BorderStyle.None, DrawMode = DrawMode.OwnerDrawFixed, ItemHeight = 38, IntegralHeight = false };
     private readonly FlowLayoutPanel cards = new() { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, AllowDrop = true };
-    private readonly Label heading = new() { AutoSize = true, Font = new Font("Segoe UI", 19, FontStyle.Bold) };
+    private readonly Panel headerIcon = new() { Dock = DockStyle.Fill };
+    private readonly Label heading = new() { AutoSize = true, Font = new Font("Segoe UI Semibold", 19.5f) };
     private readonly Label areaLabel = new() { AutoSize = true };
     private readonly Label status = new() { AutoSize = true, Text = "Готово к запуску", Font = new Font("Segoe UI", 9, FontStyle.Bold) };
     private readonly Label shortcuts = new() { AutoSize = true, ForeColor = Color.DimGray, Font = new Font("Segoe UI", 9) };
@@ -43,6 +44,7 @@ internal sealed class MainForm : Form
         this.folder = folder; this.screenshots = screenshots;
         libraryPath = Path.Combine(folder, "Library.click.json");
         document = ReadDocument();
+        AutoScaleDimensions = new SizeF(96, 96); AutoScaleMode = AutoScaleMode.Dpi;
         Text = "Click"; ClientSize = new Size(860, 590); MinimumSize = new Size(816, 599);
         StartPosition = FormStartPosition.CenterScreen; Font = new Font("Segoe UI", 10);
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath) ?? SystemIcons.Application;
@@ -97,14 +99,15 @@ internal sealed class MainForm : Form
         root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         var left = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4, Padding = new Padding(12, 18, 12, 12) };
         left.RowStyles.Add(new RowStyle(SizeType.Absolute, 65)); left.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
-        left.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); left.RowStyles.Add(new RowStyle(SizeType.Absolute, 90));
+        left.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); left.RowStyles.Add(new RowStyle(SizeType.Absolute, 50));
         var logo = Ui.Row(); logo.Controls.Add(new PictureBox { Image = Icon!.ToBitmap(), Width = 36, Height = 36, SizeMode = PictureBoxSizeMode.Zoom });
         logo.Controls.Add(new Label { Text = "Click", AutoSize = true, Font = new Font("Segoe UI", 20, FontStyle.Bold), Margin = new Padding(7, 0, 0, 0) }); left.Controls.Add(logo);
         var labelRow = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2 };
         labelRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); labelRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 35));
         labelRow.Controls.Add(Ui.Text("Сценарии")); labelRow.Controls.Add(create); left.Controls.Add(labelRow);
         left.Controls.Add(scenarios);
-        var footer = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false };
+        var footer = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.LeftToRight, WrapContents = false };
+        settings.Text = "⚙ Настройки"; more.Text = "•••"; more.AutoSize = false; more.Size = new Size(34, 32); settings.Padding = new Padding(3);
         footer.Controls.Add(settings); footer.Controls.Add(more); left.Controls.Add(footer); sidebar.Controls.Add(left); root.Controls.Add(sidebar);
         scenarios.DrawItem += DrawScenario;
         scenarios.SelectedIndexChanged += (_, _) =>
@@ -126,12 +129,15 @@ internal sealed class MainForm : Form
         };
 
         var body = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 6, Padding = new Padding(26, 22, 26, 0) };
-        body.RowStyles.Add(new RowStyle(SizeType.Absolute, 66)); body.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
+        body.RowStyles.Add(new RowStyle(SizeType.Absolute, 80)); body.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
         body.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); body.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
         body.RowStyles.Add(new RowStyle(SizeType.Absolute, 50)); body.RowStyles.Add(new RowStyle(SizeType.Absolute, 72));
-        var header = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2 };
+        var header = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3 };
+        header.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 40));
         header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); header.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 40));
-        header.Controls.Add(heading); header.Controls.Add(details); body.Controls.Add(header);
+        headerIcon.Paint += (_,e) => StudioSymbols.Draw(e.Graphics,Current?.DisplayIcon ?? "list",new RectangleF(0,8,26,26),Ui.Accent);
+        heading.Margin = new Padding(0,6,0,0); details.Text = "•••"; details.AutoSize = false; details.Size = new Size(32,32);
+        header.Controls.Add(headerIcon); header.Controls.Add(heading); header.Controls.Add(details); body.Controls.Add(header);
         details.Click += (_, _) =>
         {
             var menu = new ContextMenuStrip();
@@ -182,10 +188,18 @@ internal sealed class MainForm : Form
         var statusPanel = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false };
         statusPanel.Controls.Add(status); statusPanel.Controls.Add(shortcuts); transport.Controls.Add(statusPanel); transport.Controls.Add(record); transport.Controls.Add(start);
         body.Controls.Add(transport); root.Controls.Add(body); Controls.Add(root);
+        NormalizeRows(root);
         record.AccessibleName = "Записать действия"; record.Click += (_, _) => StartRecording();
         start.Click += (_, _) => { if (Busy) Stop(); else StartPlayback(); };
         var trayMenu = new ContextMenuStrip(); trayMenu.Items.Add("Остановить", null, (_, _) => Stop());
         tray.ContextMenuStrip = trayMenu; tray.DoubleClick += (_, _) => { Show(); Activate(); };
+    }
+
+    private static void NormalizeRows(Control control)
+    {
+        if (control is TableLayoutPanel table && table.RowCount <= 1)
+        { table.RowCount = 1; table.RowStyles.Clear(); table.RowStyles.Add(new RowStyle(SizeType.Percent,100)); }
+        foreach(Control child in control.Controls) NormalizeRows(child);
     }
 
     private static Scenario Find(LibraryTransfer next, Guid id) => next.Library.Scenarios.First(x => x.Id == id);
@@ -219,7 +233,7 @@ internal sealed class MainForm : Form
         scenarios.SelectedIndex = document.Library.Scenarios.FindIndex(x => x.Id == document.Library.Selected);
         scenarios.EndUpdate();
         var scenario = Current;
-        heading.Text = scenario?.Name ?? "Создайте первый сценарий";
+        heading.Text = scenario?.Name ?? "Создайте первый сценарий"; headerIcon.Invalidate();
         areaLabel.Text = scenario?.Area?.ToString() ?? "▱  Рабочая область";
         chooseArea.Text = scenario?.Area is null ? "Задать…" : "Изменить…";
         loopMode.SelectedIndex = scenario?.Mode switch { "count" or "Несколько раз" => 1, "forever" or "До остановки" => 2, _ => 0 };
@@ -237,30 +251,22 @@ internal sealed class MainForm : Form
     }
     private Control MakeCard(ActionStep step, int index)
     {
-        var card = new Card { Height = 62, Margin = new Padding(0, 3, 0, 4), Padding = new Padding(12, 10, 10, 8), Tag = step.Id };
-        var row = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 4, Margin = Padding.Empty };
-        row.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 50)); row.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 36));
-        row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); row.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 30));
-        var grip = new Label { Text = $"☰  {index + 1:00}", AutoSize = false, Dock = DockStyle.Fill, ForeColor = Color.Gray, Cursor = Cursors.SizeAll, TextAlign = ContentAlignment.MiddleLeft, Font = new Font("Segoe UI", 8) };
+        var card = new Card { Height = 68, Margin = new Padding(0, 3, 0, 5), Tag = step.Id,
+            StepTitle = step.Title, StepSummary = step.Summary, Number = index + 1,
+            Symbol = step.Kind switch { "nudge" or "move" => "mouse", "click" => "click", "key" => "keyboard", "text" => "text", "wait" => "clock", _ => "record" },
+            Tint = step.Kind == "wait" ? Color.FromArgb(174,112,38) : step.Kind is "key" or "text" or "recording" ? Color.FromArgb(120,92,181) : Ui.Accent };
         Point dragStart = Point.Empty;
-        grip.MouseDown += (_, e) => dragStart = e.Location;
-        grip.MouseMove += (_, e) =>
+        card.MouseDown += (_, e) => { if(e.X < 65) dragStart=e.Location; };
+        card.MouseMove += (_, e) =>
         {
-            if (!Busy && e.Button == MouseButtons.Left && (Math.Abs(e.X - dragStart.X) + Math.Abs(e.Y - dragStart.Y)) > 5)
-            {
-                var data = new DataObject("Click.Step", step.Id.ToString()); grip.DoDragDrop(data, DragDropEffects.Move);
-            }
+            card.Cursor = e.X < 65 ? Cursors.SizeAll : Cursors.Default;
+            if(!Busy && e.Button == MouseButtons.Left && dragStart != Point.Empty && Math.Abs(e.X-dragStart.X)+Math.Abs(e.Y-dragStart.Y)>5)
+            { dragStart=Point.Empty; card.DoDragDrop(new DataObject("Click.Step",step.Id.ToString()),DragDropEffects.Move); }
         };
-        row.Controls.Add(grip);
-        string icon = step.Kind switch { "nudge" or "move" => "mouse", "click" => "click", "key" => "keyboard", "text" => "text", "wait" => "clock", _ => "record" };
-        row.Controls.Add(new Label { Text = ScenarioIcons.Glyph(icon), Dock = DockStyle.Fill, ForeColor = Ui.Accent, Font = new Font("Segoe UI Symbol", 17), TextAlign = ContentAlignment.MiddleCenter });
-        var text = new Panel { Dock = DockStyle.Fill };
-        var title = new Label { Text = step.Title, Dock = DockStyle.Top, Height = 20, Font = new Font("Segoe UI", 10, FontStyle.Bold), AutoEllipsis = true };
-        var summary = new Label { Text = step.Summary, Dock = DockStyle.Bottom, Height = 20, ForeColor = Color.DimGray, AutoEllipsis = true, Font = new Font("Segoe UI", 9) };
-        text.Controls.Add(title); text.Controls.Add(summary); row.Controls.Add(text);
-        foreach (var control in new Control[] { card, text, title, summary })
-            control.DoubleClick += (_, _) => { if (!Busy && step.Kind != "recording") EditStep(step); };
-        var menuButton = Ui.Button("···"); menuButton.Padding = Padding.Empty; menuButton.Dock = DockStyle.Fill;
+        card.MouseUp += (_, _) => dragStart=Point.Empty;
+        card.DoubleClick += (_,_)=> { if(!Busy && step.Kind != "recording") EditStep(step); };
+        var menuButton = Ui.Button("•••"); menuButton.Padding = Padding.Empty; menuButton.AutoSize = false; menuButton.Size = new Size(30,30);
+        card.Resize += (_,_) => menuButton.Location = new Point(card.Width-42,19);
         menuButton.Click += (_, _) =>
         {
             var menu = new ContextMenuStrip();
@@ -270,7 +276,7 @@ internal sealed class MainForm : Form
             menu.Items.Add("Удалить шаг", null, (_, _) => { if (Current is Scenario scenario) Commit(next => Find(next, scenario.Id).Steps.RemoveAll(x => x.Id == step.Id)); });
             menu.Show(menuButton, new Point(0, menuButton.Height));
         };
-        row.Controls.Add(menuButton); card.Controls.Add(row); return card;
+        card.Controls.Add(menuButton); return card;
     }
     private void ResizeCards()
     {
@@ -303,14 +309,13 @@ internal sealed class MainForm : Form
         if (e.Index < 0 || e.Index >= document.Library.Scenarios.Count) return;
         var scenario = document.Library.Scenarios[e.Index];
         bool selected = (e.State & DrawItemState.Selected) != 0;
-        using var background = new SolidBrush(selected ? Color.FromArgb(216, 238, 232) : sidebar.BackColor);
-        e.Graphics.FillRectangle(background, e.Bounds);
-        using var foreground = new SolidBrush(selected ? Ui.Accent : scenarios.ForeColor);
-        e.Graphics.DrawString(ScenarioIcons.Glyph(scenario.DisplayIcon), Font, foreground, e.Bounds.Left + 8, e.Bounds.Top + 9);
-        using var label = new Font(Font, selected ? FontStyle.Bold : FontStyle.Regular);
-        var rect = new RectangleF(e.Bounds.Left + 32, e.Bounds.Top + 9, e.Bounds.Width - 38, 22);
-        using var format = new StringFormat { Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap };
-        e.Graphics.DrawString(scenario.Name, label, foreground, rect, format);
+        e.Graphics.Clear(sidebar.BackColor); e.Graphics.SmoothingMode=SmoothingMode.AntiAlias;
+        if(selected) { using var shape=Shapes.Rounded(new RectangleF(e.Bounds.X+1,e.Bounds.Y+2,e.Bounds.Width-3,e.Bounds.Height-4),7); using var fill=new SolidBrush(Color.FromArgb(216,238,232)); e.Graphics.FillPath(fill,shape); }
+        var foreground=selected?Ui.Accent:scenarios.ForeColor;
+        StudioSymbols.Draw(e.Graphics,scenario.DisplayIcon,new RectangleF(e.Bounds.Left+9,e.Bounds.Top+11,16,16),foreground);
+        using var label=new Font(selected?"Segoe UI Semibold":"Segoe UI",9.75f);
+        TextRenderer.DrawText(e.Graphics,scenario.Name,label,new Rectangle(e.Bounds.Left+34,e.Bounds.Top+4,e.Bounds.Width-39,e.Bounds.Height-8),foreground,TextFormatFlags.VerticalCenter|TextFormatFlags.SingleLine|TextFormatFlags.EndEllipsis);
+
     }
 
     private DialogResult ShowDialogSafely(Form dialog)
@@ -571,19 +576,19 @@ internal sealed class MainForm : Form
         }
         BackColor = dark ? Color.FromArgb(30, 32, 31) : Color.FromArgb(249, 250, 249);
         ForeColor = dark ? Color.Gainsboro : Color.FromArgb(34, 41, 38);
-        void Paint(Control control)
+        void Paint(Control control, Color surface)
         {
-            if (control is Button button)
+            if(control == sidebar) surface = dark ? Color.FromArgb(37,41,39) : Ui.Sidebar;
+            if(control is Card card) { surface=dark?Color.FromArgb(38,42,40):Color.White; card.CardColor=surface; }
+            if(control is Button button)
             {
-                if (button == start) { button.BackColor = Ui.Accent; button.ForeColor = Color.White; }
-                else { button.BackColor = dark ? Color.FromArgb(49, 53, 51) : Color.White; button.ForeColor = ForeColor; }
+                button.BackColor=button==start ? Ui.Accent : dark?Color.FromArgb(49,53,51):Color.White;
+                button.ForeColor=button==start?Color.White:ForeColor;
             }
-            else if (control is Card card) card.CardColor = dark ? Color.FromArgb(38, 42, 40) : Color.White;
-            else { control.BackColor = BackColor; if (control is Label label && label.ForeColor != Color.DimGray && label.ForeColor != Color.Gray && label.ForeColor != Ui.Accent) label.ForeColor = ForeColor; }
-            foreach (Control child in control.Controls) Paint(child);
+            else { control.BackColor=surface; if(control is Label label && label.ForeColor!=Color.DimGray && label.ForeColor!=Color.Gray && label.ForeColor!=Ui.Accent) label.ForeColor=ForeColor; }
+            foreach(Control child in control.Controls) Paint(child,surface);
         }
-        foreach (Control child in Controls) Paint(child);
-        sidebar.BackColor = scenarios.BackColor = dark ? Color.FromArgb(37, 41, 39) : Ui.Sidebar;
+        foreach(Control child in Controls) Paint(child,BackColor);
         scenarios.ForeColor = ForeColor;
         scenarios.Invalidate();
     }
@@ -623,15 +628,36 @@ internal sealed class Card : Panel
 {
     [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
     public Color CardColor { get; set; } = Color.White;
-    public Card() { DoubleBuffered = true; }
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+    public Color Tint { get; set; } = Ui.Accent;
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+    public string StepTitle { get; set; } = "";
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+    public string StepSummary { get; set; } = "";
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+    public string Symbol { get; set; } = "mouse";
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+    public int Number { get; set; }
+    public Card() { DoubleBuffered=true; ResizeRedraw=true; }
     protected override void OnPaintBackground(PaintEventArgs e)
     {
-        e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        using var path = new GraphicsPath();
-        int right = Width - 1, bottom = Height - 1;
-        path.AddArc(0, 0, 16, 16, 180, 90); path.AddArc(right - 16, 0, 16, 16, 270, 90);
-        path.AddArc(right - 16, bottom - 16, 16, 16, 0, 90); path.AddArc(0, bottom - 16, 16, 16, 90, 90); path.CloseFigure();
-        using var brush = new SolidBrush(CardColor); e.Graphics.FillPath(brush, path);
-        using var pen = new Pen(Color.FromArgb(218, 224, 221)); e.Graphics.DrawPath(pen, path);
+        e.Graphics.Clear(Parent?.BackColor ?? CardColor); e.Graphics.SmoothingMode=SmoothingMode.AntiAlias;
+        using var shape=Shapes.Rounded(new RectangleF(.5f,.5f,Width-1,Height-1),9);
+        using var brush=new SolidBrush(CardColor); e.Graphics.FillPath(brush,shape);
+        using var border=new Pen(Color.FromArgb(218,224,221)); e.Graphics.DrawPath(border,shape);
+    }
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        base.OnPaint(e); var g=e.Graphics; g.SmoothingMode=SmoothingMode.AntiAlias;
+        using var muted=new Pen(Color.FromArgb(155,164,159),1.2f);
+        for(int y=29;y<=37;y+=4) g.DrawLine(muted,13,y,22,y);
+        using var numberFont=new Font("Consolas",8.5f);
+        TextRenderer.DrawText(g,Number.ToString("00"),numberFont,new Rectangle(31,23,25,24),Color.Gray,TextFormatFlags.VerticalCenter);
+        var box=new RectangleF(62,18,32,32); using var chip=Shapes.Rounded(box,8);
+        using var chipFill=new SolidBrush(Color.FromArgb(25,Tint)); g.FillPath(chipFill,chip);
+        StudioSymbols.Draw(g,Symbol,new RectangleF(69,25,18,18),Tint);
+        using var titleFont=new Font("Segoe UI Semibold",9.75f); using var detailFont=new Font("Segoe UI",9);
+        TextRenderer.DrawText(g,StepTitle,titleFont,new Rectangle(105,13,Math.Max(1,Width-160),22),ForeColor,TextFormatFlags.EndEllipsis|TextFormatFlags.SingleLine|TextFormatFlags.VerticalCenter);
+        TextRenderer.DrawText(g,StepSummary,detailFont,new Rectangle(105,36,Math.Max(1,Width-160),20),Color.Gray,TextFormatFlags.EndEllipsis|TextFormatFlags.SingleLine);
     }
 }
