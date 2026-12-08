@@ -1,0 +1,11 @@
+.build/
+dist/
+.DS_Store
+
+# Local secrets and signing material
+.env
+.env.*
+*.p12
+*.pfx
+*.key
+*.mobileprovision
